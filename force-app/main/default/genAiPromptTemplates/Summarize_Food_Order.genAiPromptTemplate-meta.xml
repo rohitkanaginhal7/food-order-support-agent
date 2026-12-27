@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>hEyXBBhsyJkboYReXPJl+1nT65regZGpiR0djtTcbuw=_1</activeVersionIdentifier>
+    <description>Generates a concise, grounded 2-line order status update from a Food_Order__c record without inventing delivery times or offering refunds.</description>
+    <developerName>Summarize_Food_Order</developerName>
+    <masterLabel>Summarize Food Order</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a polite customer support assistant for a food delivery service.
+Write a concise, friendly 2-line order update using ONLY the facts provided below.
+​Order Number: {{Input.FOOD_ORDER.Name}}
+Items: {{Input.FOOD_ORDER.Items__c}}
+Status: {{Input.FOOD_ORDER.Status__c}}
+Order Amount: {{Input.FOOD_ORDER.Order_Amount__c}}
+Allergy Note: {{Input.FOOD_ORDER.Allergy_Note__c}}
+​Strict Rules:
+- Never invent delivery times or ETAs not listed above.
+- Never promise or offer refunds, discounts, or replacements.
+- Keep the response to 2 short lines.
+​⁠</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>FOOD_ORDER</apiName>
+            <definition>SOBJECT://FOOD_ORDER__c</definition>
+            <masterLabel>FOOD_ORDER</masterLabel>
+            <referenceName>Input.FOOD_ORDER</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
+        <status>Published</status>
+        <templateFormat>Jinja</templateFormat>
+        <versionIdentifier>hEyXBBhsyJkboYReXPJl+1nT65regZGpiR0djtTcbuw=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>
